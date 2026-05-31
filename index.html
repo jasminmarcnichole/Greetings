@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinematic Premium Monthsary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="film-grain"></div>
+
+  <!-- PASSWORD -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card glass">
+      <p class="eyebrow">a private digital love letter</p>
+      <div class="lock-heart" aria-hidden="true">❤</div>
+      <h1>For Someone Special</h1>
+      <p class="lock-text">A quiet little place made to celebrate your love story.</p>
+      <input type="password" id="passwordInput" placeholder="Enter password" aria-label="Password" autocomplete="off" />
+      <button type="button" id="unlockBtn">Open Our Story</button>
+      <small class="hint">Hint: Try <b>The day we officially become couples "M-D-Y"</b></small>
+      <p class="error" id="errorMessage"></p>
+    </div>
+  </div>
+
+  <!-- BACKGROUND EFFECT LAYERS -->
+  <div class="floating-photo-layer" id="floatingPhotoLayer"></div>
+  <div class="floating-heart-layer" id="heartLayer"></div>
+  <div id="burstLayer"></div>
+
+  <!-- MAIN -->
+  <main id="mainWebsite" class="hidden">
+    <audio id="bgMusic" loop>
+      <source src="assets/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-btn" type="button" id="musicBtn">♫ Play Music</button>
+
+    <section class="hero">
+      <div class="hero-backdrop"></div>
+      <div class="hero-content">
+        <p class="eyebrow">months of love • memories • gratitude</p>
+        <h1>Happy Monthsary,<br><span id="partnerName">My Love</span></h1>
+        <p class="hero-description">
+          Some love stories are loud. Ours feels softer — like warm light, quiet comfort, and
+          a thousand little moments worth remembering.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-card glass">
+            <span id="monthsCount">0</span>
+            <p>months together</p>
+          </div>
+          <div class="stat-card glass">
+            <span id="countdownDays">0</span>
+            <p>days until the next monthsary</p>
+            <small id="nextMonthsaryDate" class="stat-detail"></small>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" id="readLetterBtn">Read My Letter</button>
+          <button type="button" class="ghost-btn" id="surpriseBtn">Secret Message</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="surprise-popup" id="surprisePopup" role="dialog" aria-modal="true" aria-labelledby="surpriseTitle" aria-hidden="true">
+      <div class="surprise-box">
+        <button class="close-btn" type="button" id="closeSurpriseBtn" aria-label="Close secret message">×</button>
+        <p class="eyebrow center">just for you</p>
+        <h2 id="surpriseTitle">A Little Secret</h2>
+        <p id="surpriseText">You make my life softer, brighter, and more beautiful than you know.</p>
+        <div class="voice-message" id="voiceMessage" hidden>
+          <p class="voice-title">Voice Message</p>
+          <audio id="secretVoice" controls preload="metadata" aria-label="Secret voice recording"></audio>
+          <p class="voice-note" id="voiceNote"></p>
+        </div>
+      </div>
+    </div>
+
+    <section class="section cinematic-card" id="letterSection">
+      <div class="section-intro">
+        <p class="eyebrow">open this when you want to feel loved</p>
+        <h2>The Letter</h2>
+        <p class="section-subtitle">A small message, written with all my heart.</p>
+      </div>
+
+      <div class="envelope-stage">
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the love letter">
+          <div class="envelope-lid"></div>
+          <div class="envelope-body"></div>
+          <div class="envelope-letter">💌</div>
+        </div>
+      </div>
+
+      <div class="letter-frame hidden" id="letterContainer">
+        <div class="letter-paper">
+          <div class="letter-topline">To <span id="partnerNameLetter">My Love</span>,</div>
+          <p id="typewriterText"></p>
+          <div class="letter-sign hidden" id="letterSignature">
+            <span class="script-name" id="senderNameScript">Your Person</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cinematic-card">
+      <div class="section-intro">
+        <p class="eyebrow">our story, one memory at a time</p>
+        <h2>The Timeline</h2>
+        <p class="section-subtitle">Some milestones are quiet, but they mean everything.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-copy">
+            <h3>The day it started</h3>
+            <p id="startDateText">A date worth remembering forever.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-copy">
+            <h3>The little moments</h3>
+            <p>The talks, the laughter, the comfort, and the ordinary days that slowly became unforgettable.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-copy">
+            <h3>This month</h3>
+            <p>Another chapter of loving, growing, and choosing each other all over again.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cinematic-card">
+      <div class="section-intro">
+        <p class="eyebrow">frames from our story</p>
+        <h2>The Gallery</h2>
+        <p class="section-subtitle">Replace the sample photos in the assets folder with your own memories.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="memory-card">
+          <div class="memory-image">
+            <img class="gallery-photo" src="assets/photo1.jpg" alt="A favorite memory together" loading="lazy">
+            <div class="photo-placeholder">Photo 1</div>
+          </div>
+          <div class="memory-caption">
+            <h3>When it all felt extra beautiful</h3>
+            <p>A moment I would keep choosing to remember.</p>
+          </div>
+        </article>
+
+        <article class="memory-card">
+          <div class="memory-image">
+            <img class="gallery-photo" src="assets/photo2.jpg" alt="A meaningful chapter together" loading="lazy">
+            <div class="photo-placeholder">Photo 2</div>
+          </div>
+          <div class="memory-caption">
+            <h3>A favorite little chapter</h3>
+            <p>The kind of day that stays soft in my heart.</p>
+          </div>
+        </article>
+
+        <article class="memory-card">
+          <div class="memory-image">
+            <img class="gallery-photo" src="assets/photo3.jpg" alt="A memory worth keeping" loading="lazy">
+            <div class="photo-placeholder">Photo 3</div>
+          </div>
+          <div class="memory-caption">
+            <h3>One memory, countless feelings</h3>
+            <p>Because every little moment with you matters to me.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section cinematic-card">
+      <div class="section-intro">
+        <p class="eyebrow">one more reason, always</p>
+        <h2>Why I Love You</h2>
+        <p class="section-subtitle">Tap the button for another quiet reason from my heart.</p>
+      </div>
+
+      <div class="reason-panel">
+        <div class="reason-display" id="reasonDisplay">
+          You make ordinary days feel meaningful.
+        </div>
+        <button type="button" id="reasonBtn">Show Another Reason</button>
+      </div>
+    </section>
+
+    <section class="section cinematic-card">
+      <div class="section-intro">
+        <p class="eyebrow">keep a little piece of this day</p>
+        <h2>Download the Card</h2>
+        <p class="section-subtitle">Save a simple monthsary card as an image.</p>
+      </div>
+
+      <canvas id="greetingCanvas" width="900" height="600"></canvas>
+      <div class="canvas-actions">
+        <button type="button" id="downloadCardBtn">Download Greeting Card</button>
+      </div>
+    </section>
+
+    <section class="section cinematic-card final-question">
+      <div class="section-intro">
+        <p class="eyebrow">one last question</p>
+        <h2>Will You Keep Making Memories With Me?</h2>
+        <p class="section-subtitle">Because I would love to keep choosing us.</p>
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" data-final-answer="yes">Yes 💖</button>
+        <button type="button" class="ghost-btn" data-final-answer="always">Always ❤️</button>
+      </div>
+
+      <div class="final-response hidden" id="finalResponse">
+        Thank you for choosing us, again and again.
+      </div>
+    </section>
+
+    <footer class="closing-scene">
+      <p class="eyebrow">for the love we continue to grow</p>
+      <h2>Here’s to more months together ✨</h2>
+      <p>
+        More laughter, more warmth, more memories, and more quiet moments that mean the world.
+      </p>
+    </footer>
+
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
